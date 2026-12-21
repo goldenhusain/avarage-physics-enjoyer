@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Golden's personal archive of physics notes, ideas, reading, and a journey through theoretical physics.">
+  <title>Avarage Physics enjoyer — Golden</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="wordmark" href="#home">Avarage Physics enjoyer<span>.</span></a>
+    <button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="nav"><a href="#notes">Notes</a><a href="#journey">Journey</a><a href="#writing">Writing</a><a href="#reading">Reading</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-main">
+        <p class="kicker">A PERSONAL PHYSICS ARCHIVE</p>
+        <h1>Trying to understand<br><em>the universe, one idea at a time.</em></h1>
+        <p class="lead">I'm Golden. This is my corner of the internet for physics notes, mathematical detours, things I'm reading, and the occasional thought that refuses to leave me alone.</p>
+        <div class="hero-links"><a class="button" href="#notes">Browse my notes <span>↗</span></a><a class="underlink" href="#journey">A little about the journey ↓</a></div>
+      </div>
+      <div class="hero-side" aria-hidden="true">
+        <div class="math-mark">∇</div><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        <div class="formula f1">G<sub>μν</sub> = 8πT<sub>μν</sub></div>
+        <div class="formula f2">Z = ∫ 𝒟ϕ e<sup>iS[ϕ]</sup></div>
+        <div class="formula f3">ds² = g<sub>μν</sub> dx<sup>μ</sup> dx<sup>ν</sup></div>
+      </div>
+      <div class="hero-bottom"><span>PHYSICS</span><span>MATHEMATICS</span><span>CURIOSITY</span><span>ALWAYS A WORK IN PROGRESS</span></div>
+    </section>
+
+    <section class="intro wrap">
+      <div><p class="kicker">A NOTE BEFORE YOU EXPLORE</p><h2>Not a textbook.<br><em>A record of learning.</em></h2></div>
+      <p>This site is meant to grow with me. Some notes will be carefully written; others may be rough, incomplete, or revised later. The point is to keep learning, make useful things accessible, and leave a trail of how my understanding changes.</p>
+    </section>
+
+    <section class="section wrap" id="notes">
+      <div class="section-head"><div><p class="kicker">01 / THE ARCHIVE</p><h2>Physics notes</h2></div><p class="section-note">PDFs, derivations, problem solutions, and study material — organised by subject.</p></div>
+      <div class="filters" id="filters" aria-label="Filter notes"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="General Relativity">General Relativity</button><button class="filter" data-filter="Quantum Field Theory">QFT</button><button class="filter" data-filter="Mathematical Physics">Mathematics</button><button class="filter" data-filter="Other">Other</button></div>
+      <div class="notes-grid" id="notes-grid">
+        <article class="empty-note"><span class="empty-symbol">＋</span><h3>The first note goes here.</h3><p>When I publish a PDF, it will appear in this archive. Until then, this space is intentionally waiting.</p></article>
+      </div>
+      <p class="small-note">Notes are shared for learning. Please check the individual document for its scope, references, and any corrections.</p>
+    </section>
+
+    <section class="journey" id="journey">
+      <div class="wrap">
+        <div class="section-head"><div><p class="kicker">02 / THE LONG ROAD</p><h2>A learning journey</h2></div><p class="section-note">A timeline of the chapters, projects, and questions that shape my path through physics.</p></div>
+        <div class="timeline" id="timeline">
+          <article><time>THE FOUNDATIONS</time><div><h3>Learning the language of physics</h3><p>Classical mechanics, electromagnetism, quantum mechanics, and mathematical methods: the foundations that keep reappearing in new forms.</p></div></article>
+          <article><time>GRADUATE STUDY</time><div><h3>Moving towards theoretical physics</h3><p>Exploring general relativity, quantum field theory, and the mathematical structures behind modern physics.</p></div></article>
+          <article><time>THE CURRENT CHAPTER</time><div><h3>Learning beyond the syllabus</h3><p>Working through advanced texts, strengthening the mathematics, and trying to understand the ideas rather than merely collect results.</p></div></article>
+          <article class="future"><time>WHAT COMES NEXT</time><div><h3>Still being written</h3><p>Research questions, projects, seminars, schools, mistakes, and discoveries. I'll add milestones as they happen.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="writing">
+      <div class="section-head"><div><p class="kicker">03 / THINKING OUT LOUD</p><h2>Writing & ideas</h2></div><p class="section-note">Short essays, explanations, reading notes, and questions I'm currently thinking about.</p></div>
+      <div class="writing-grid" id="writing-grid"><div class="writing-placeholder"><span>COMING WHEN THERE'S SOMETHING WORTH WRITING</span><p>No pressure to publish constantly. Good questions are allowed to take time.</p></div></div>
+    </section>
+
+    <section class="reading" id="reading"><div class="wrap reading-wrap">
+      <div><p class="kicker">04 / ON THE DESK</p><h2>Currently exploring</h2><p class="section-note">A changing list of subjects and resources I'm spending time with.</p></div>
+      <div class="reading-items">
+        <div><span>01</span><p><strong>General Relativity</strong><small>Spacetime geometry, curvature, black holes</small></p><b>EXPLORING</b></div>
+        <div><span>02</span><p><strong>Quantum Field Theory</strong><small>Quantisation, path integrals, scattering</small></p><b>EXPLORING</b></div>
+        <div><span>03</span><p><strong>Mathematical Physics</strong><small>Analysis, linear algebra, topology, geometry</small></p><b>BUILDING</b></div>
+        <div><span>04</span><p><strong>AdS/CFT & String Theory</strong><small>Dualities, conformal theories, quantum gravity</small></p><b>READING</b></div>
+      </div>
+    </div></section>
+
+    <section class="about wrap" id="about">
+      <p class="kicker">05 / ABOUT</p><h2>Hi, I'm Golden.</h2>
+      <p>I'm interested in theoretical and mathematical physics — especially general relativity, quantum field theory, quantum gravity, AdS/CFT, and string theory. This website is my evolving notebook: a place to organise what I learn and share useful resources along the way.</p>
+      <p class="about-note">No grand claims. Just curiosity, hard work, and a lot still left to understand.</p>
+      <a class="button button-light" id="contact-link" href="#about">Contact details coming soon <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer><a class="wordmark" href="#home">Avarage Physics enjoyer<span>.</span></a><span>Made by Golden · A work in progress</span><a href="#home">Back to top ↑</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
