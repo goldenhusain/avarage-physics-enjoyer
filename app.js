@@ -57,7 +57,7 @@ async function loadResources() {
     const resources = await response.json();
     if (!Array.isArray(resources) || resources.length === 0) return;
     grid.innerHTML = "";
-    resources.forEach((group, index) => {
+    resources.forEach(group => {
       const section = document.createElement("article");
       section.className = "resource-card";
       const title = document.createElement("h3");
@@ -68,9 +68,17 @@ async function loadResources() {
       const list = document.createElement("div");
       list.className = "resource-list";
       (Array.isArray(group.items) ? group.items : []).forEach(item => {
-        const row = document.createElement("div");
-        row.className = "resource-item";
+        // If a URL exists, make the complete resource row one link.
+        const row = document.createElement(item.url ? "a" : "div");
+        row.className = item.url ? "resource-item resource-item-link" : "resource-item";
+        if (item.url) {
+          row.href = item.url;
+          row.target = "_blank";
+          row.rel = "noopener noreferrer";
+          row.setAttribute("aria-label", `Open ${item.title || "resource"}`);
+        }
         const details = document.createElement("div");
+        details.className = "resource-details";
         const name = document.createElement("h4");
         name.textContent = item.title || "Untitled resource";
         const meta = document.createElement("span");
@@ -80,14 +88,6 @@ async function loadResources() {
         note.textContent = item.note || "";
         details.append(name, meta, note);
         row.append(details);
-        if (item.url) {
-          const link = document.createElement("a");
-          link.href = item.url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "Open ↗";
-          row.append(link);
-        }
         list.append(row);
       });
       section.append(title, description, list);
