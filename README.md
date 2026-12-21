@@ -54,3 +54,32 @@ For now, add a post card manually in `index.html` inside `#writing`, or ask for 
 
 ## Important
 GitHub Pages is static hosting. There is no private admin login or direct upload dashboard in this version. PDFs uploaded to the public repository are public. Do not upload copyrighted books, private course material, personal records, or anything you do not have permission to share.
+
+
+## Add learning resources
+1. Open `resources.json` in the repository and edit it.
+2. Add one object per subject. Each subject can contain multiple resources.
+3. Commit the change; the Learning Resources section updates automatically.
+
+Example:
+
+```json
+[
+  {
+    "subject": "General Relativity",
+    "description": "Lectures and material for learning general relativity.",
+    "items": [
+      {
+        "title": "Lecture playlist title",
+        "type": "Lecture playlist",
+        "source": "YouTube",
+        "language": "English",
+        "note": "A short note about what this playlist covers.",
+        "url": "https://example.com"
+      }
+    ]
+  }
+]
+```
+
+Replace the example URL and details with real resources you have checked. Do not add a link unless you have verified that it works and are comfortable recommending it.

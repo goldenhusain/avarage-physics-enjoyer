@@ -47,3 +47,54 @@ async function loadNotes() {
   }
 }
 loadNotes();
+
+async function loadResources() {
+  const grid = document.querySelector("#resources-grid");
+  if (!grid) return;
+  try {
+    const response = await fetch("resources.json");
+    if (!response.ok) throw new Error("resources.json unavailable");
+    const resources = await response.json();
+    if (!Array.isArray(resources) || resources.length === 0) return;
+    grid.innerHTML = "";
+    resources.forEach((group, index) => {
+      const section = document.createElement("article");
+      section.className = "resource-card";
+      const title = document.createElement("h3");
+      title.textContent = group.subject || "Other resources";
+      const description = document.createElement("p");
+      description.className = "resource-description";
+      description.textContent = group.description || "";
+      const list = document.createElement("div");
+      list.className = "resource-list";
+      (Array.isArray(group.items) ? group.items : []).forEach(item => {
+        const row = document.createElement("div");
+        row.className = "resource-item";
+        const details = document.createElement("div");
+        const name = document.createElement("h4");
+        name.textContent = item.title || "Untitled resource";
+        const meta = document.createElement("span");
+        meta.className = "resource-meta";
+        meta.textContent = [item.type, item.source, item.language].filter(Boolean).join(" · ");
+        const note = document.createElement("p");
+        note.textContent = item.note || "";
+        details.append(name, meta, note);
+        row.append(details);
+        if (item.url) {
+          const link = document.createElement("a");
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open ↗";
+          row.append(link);
+        }
+        list.append(row);
+      });
+      section.append(title, description, list);
+      grid.append(section);
+    });
+  } catch (error) {
+    console.info("Showing starter resources section until resources.json is available.", error);
+  }
+}
+loadResources();
