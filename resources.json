@@ -7,22 +7,25 @@
         "title": "General Relativity — introductory university lectures",
         "type": "Lecture playlist",
         "source": "University of Kashmir",
+        "language": "English",
         "note": "A good place to start if you haven't studied GR before. These lectures cover the subject at a basic university level.",
-        "url": "https://youtube.com/playlist?list=PLIFiAuJ0IPh921BkuqdCbBfddtEF2QwW7&si=FK_l_2jXtqKuN5Jm"
+        "url": "https://www.youtube.com/playlist?list=PLIFiAuJ0IPh921BkuqdCbBfddtEF2QwW7"
       },
       {
         "title": "General Relativity — Alex Flournoy",
         "type": "Lecture playlist",
         "source": "Alex Flournoy",
-        "note": "After getting comfortable with the basics, continue with these lectures for a deeper understanding.",
-        "url": "https://m.youtube.com/playlist?list=PLDlWMHnDwyljkfy3EBSMlM5D5KQiUSpsB"
+        "language": "English",
+        "note": "After getting comfortable with the basics, continue with these lectures for a deeper treatment.",
+        "url": "https://www.youtube.com/playlist?list=PLDlWMHnDwyljkfy3EBSMlM5D5KQiUSpsB"
       },
       {
         "title": "General Relativity — Friedrich Schuller",
         "type": "Advanced lecture playlist",
         "source": "Friedrich Schuller",
-        "note": "For a more advanced and mathematical understanding. Best approached after building a solid foundation.",
-        "url": "https://m.youtube.com/playlist?list=PLmsIjFudc1l2wDQ_ekx6iLtqcWJQQvOsw"
+        "language": "English",
+        "note": "For a more advanced and mathematically sophisticated treatment. Best approached after building a solid foundation.",
+        "url": "https://www.youtube.com/playlist?list=PLmsIjFudc1l2wDQ_ekx6iLtqcWJQQvOsw"
       },
       {
         "title": "A Relativist's Toolkit",

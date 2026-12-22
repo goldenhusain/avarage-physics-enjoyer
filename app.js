@@ -1,13 +1,50 @@
 const menuButton = document.querySelector(".menu");
 const nav = document.querySelector("#nav");
+const pageViews = [...document.querySelectorAll(".page-view")];
+const pageIds = new Set(pageViews.map(view => view.dataset.page));
+
+function showPage(page, updateHistory = true) {
+  const nextPage = pageIds.has(page) ? page : "home";
+  pageViews.forEach(view => {
+    const active = view.dataset.page === nextPage;
+    view.hidden = !active;
+    view.classList.toggle("active", active);
+  });
+  document.body.dataset.page = nextPage;
+  if (updateHistory) {
+    const hash = nextPage === "home" ? "#home" : `#${nextPage}`;
+    if (location.hash !== hash) history.pushState({ page: nextPage }, "", hash);
+  }
+  nav?.classList.remove("open");
+  menuButton?.setAttribute("aria-expanded", "false");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function pageFromHash() {
+  const hash = location.hash.slice(1) || "home";
+  const target = document.getElementById(hash);
+  return target?.closest(".page-view")?.dataset.page || (pageIds.has(hash) ? hash : "home");
+}
+
 menuButton?.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(open));
 });
-nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuButton?.setAttribute("aria-expanded", "false");
-}));
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", event => {
+    const hash = link.getAttribute("href").slice(1);
+    const target = document.getElementById(hash);
+    const page = target?.closest(".page-view")?.dataset.page || (pageIds.has(hash) ? hash : null);
+    if (!page) return;
+    event.preventDefault();
+    showPage(page);
+  });
+});
+
+window.addEventListener("popstate", () => showPage(pageFromHash(), false));
+window.addEventListener("hashchange", () => showPage(pageFromHash(), false));
+showPage(pageFromHash(), false);
 
 async function loadNotes() {
   const grid = document.querySelector("#notes-grid");
