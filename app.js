@@ -93,19 +93,48 @@ async function loadResources() {
     if (!response.ok) throw new Error("resources.json unavailable");
     const resources = await response.json();
     if (!Array.isArray(resources) || resources.length === 0) return;
+
     grid.innerHTML = "";
-    resources.forEach(group => {
-      const section = document.createElement("article");
-      section.className = "resource-card";
-      const title = document.createElement("h3");
+    grid.classList.add("subject-grid");
+
+    resources.forEach((group, index) => {
+      const card = document.createElement("article");
+      card.className = "subject-card";
+
+      const toggle = document.createElement("button");
+      toggle.className = "subject-toggle";
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+
+      const top = document.createElement("span");
+      top.className = "subject-card-top";
+      const number = document.createElement("span");
+      number.className = "subject-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+      const count = document.createElement("span");
+      count.className = "subject-count";
+      const items = Array.isArray(group.items) ? group.items : [];
+      count.textContent = `${items.length} ${items.length === 1 ? "resource" : "resources"}`;
+      top.append(number, count);
+
+      const title = document.createElement("span");
+      title.className = "subject-title";
       title.textContent = group.subject || "Other resources";
-      const description = document.createElement("p");
-      description.className = "resource-description";
-      description.textContent = group.description || "";
+      const description = document.createElement("span");
+      description.className = "subject-description";
+      description.textContent = group.description || "Playlists, books and useful material for this subject.";
+      const action = document.createElement("span");
+      action.className = "subject-action";
+      action.innerHTML = '<span class="subject-action-label">Explore resources</span><span class="subject-chevron" aria-hidden="true">＋</span>';
+      toggle.append(top, title, description, action);
+
+      const panel = document.createElement("div");
+      panel.className = "subject-panel";
+      panel.hidden = true;
       const list = document.createElement("div");
       list.className = "resource-list";
-      (Array.isArray(group.items) ? group.items : []).forEach(item => {
-        // If a URL exists, make the complete resource row one link.
+
+      items.forEach(item => {
         const row = document.createElement(item.url ? "a" : "div");
         row.className = item.url ? "resource-item resource-item-link" : "resource-item";
         if (item.url) {
@@ -127,8 +156,26 @@ async function loadResources() {
         row.append(details);
         list.append(row);
       });
-      section.append(title, description, list);
-      grid.append(section);
+      panel.append(list);
+
+      toggle.addEventListener("click", () => {
+        const willOpen = panel.hidden;
+        grid.querySelectorAll(".subject-card").forEach(other => {
+          other.classList.remove("is-open");
+          const otherToggle = other.querySelector(".subject-toggle");
+          const otherPanel = other.querySelector(".subject-panel");
+          if (otherToggle) otherToggle.setAttribute("aria-expanded", "false");
+          if (otherPanel) otherPanel.hidden = true;
+        });
+        if (willOpen) {
+          card.classList.add("is-open");
+          toggle.setAttribute("aria-expanded", "true");
+          panel.hidden = false;
+        }
+      });
+
+      card.append(toggle, panel);
+      grid.append(card);
     });
   } catch (error) {
     console.info("Showing starter resources section until resources.json is available.", error);
