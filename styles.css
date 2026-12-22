@@ -64,3 +64,19 @@ footer{font-size:13px}
 .page-view{animation:page-enter .22s ease both}
 @keyframes page-enter{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.page-view{animation:none}}
+
+
+/* Home page shortcuts */
+.hero-greeting{max-width:680px}
+.home-shortcuts{padding:58px 0 76px}
+.shortcuts-heading{margin-bottom:22px}
+.shortcuts-heading h2{font:clamp(29px,3.5vw,40px)/1.15 var(--serif);letter-spacing:-.04em;margin:0}
+.shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shortcut-card{position:relative;min-height:155px;padding:20px 22px;border:1px solid var(--line);background:#fffefa;display:flex;flex-direction:column;align-items:flex-start;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.shortcut-card:hover{background:var(--soft);border-color:#b7cfc3;transform:translateY(-2px)}
+.shortcut-number{font-size:10px;letter-spacing:.12em;color:var(--accent);font-weight:800}
+.shortcut-title{font:23px/1.2 var(--serif);margin-top:13px}
+.shortcut-description{font-size:12px;color:var(--muted);margin-top:5px;padding-right:18px}
+.shortcut-arrow{position:absolute;right:20px;bottom:18px;color:var(--accent);font-size:18px}
+@media(max-width:760px){.home-shortcuts{padding:38px 0 55px}.shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shortcut-card{min-height:145px;padding:16px}.shortcut-title{font-size:20px}.shortcut-description{font-size:12px}.shortcut-arrow{right:14px;bottom:12px}}
+@media(max-width:390px){.shortcut-grid{grid-template-columns:1fr}.shortcut-card{min-height:125px}}
